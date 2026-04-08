@@ -9,10 +9,10 @@ window.APP_USERS = [
     role: "admin"
   },
     {
-    id: "user-gil",
-    username: "Gil",
-    password: "gil123",
-    name: "Cliente",
-    role: "Cliente"
+    id: "user-wilson",
+    username: "wilson",
+    password: "123456",
+    name: "admin",
+    role: "admin"
   }
 ];
