@@ -615,7 +615,7 @@ function exportPdf() {
     <tbody>${summaryRows}</tbody>
   </table>
 
-  <h2>Top 5 categorias de despesas</h2>
+  <h2>Despesas com maior frequencia</h2>
   <table>
     <thead><tr><th>Categoria</th><th>Total</th></tr></thead>
     <tbody>${categoryRows}</tbody>
