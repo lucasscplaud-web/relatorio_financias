@@ -1,0 +1,20 @@
+{
+  "users": [
+    {
+      "name": "OliverDeveloper",
+      "email": "lucasscplaud@gmail.com",
+      "password": "Ls21415117",
+      "role": "admin",
+      "id": "d643bece-734f-4941-aef3-d557ea8d147a"
+    }
+  ],
+  "session": "d643bece-734f-4941-aef3-d557ea8d147a",
+  "data": {
+    "d643bece-734f-4941-aef3-d557ea8d147a": {
+      "months": {},
+      "settings": {
+        "goal": 0
+      }
+    }
+  }
+}

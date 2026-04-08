@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Relatório Financeiro Pro</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="bg-overlay"></div>
+    <div id="auth-screen" class="auth-screen">
+      <div class="auth-hero">
+        <p class="auth-badge">Dashboard • Análise Financeira</p>
+        <h1>Faça seu login e acompanhe seus números em tempo real</h1>
+        <p>
+          Layout Feito do zero com foco em visual limpo, cartões de métricas e experiência moderna.
+        </p>
+        <div class="hero-metrics">
+          <div><strong>80%</strong><span>Eficas</span></div>
+          <div><strong>30</strong><span>Correções</span></div>
+        </div>
+      </div>
+      <div class="auth-card glass">
+        <h2>Acessar conta</h2>
+        <p>Faça login para abrir o painel.</p>
+        <div class="credential-hint">
+          <strong>Usuários definidos por código</strong>
+          <span>Entre em contato com<code>Oliver</code> para criar seu usuário.</span>
+        </div>
+        <form id="auth-form" class="auth-form">
+          <label>
+            Usuário
+            <input id="auth-user" type="text" required autocomplete="username" />
+          </label>
+          <label>
+            Senha
+            <input id="auth-password" type="password" minlength="4" required autocomplete="current-password" />
+          </label>
+          <button type="submit">Entrar</button>
+        </form>
+        <p id="auth-error" class="error-text"></p>
+      </div>
+    </div>
+
+    <main id="app" class="app hidden">
+      <aside class="side-nav glass">
+        <div class="brand">Análise financeira</div>
+        <button class="nav-item active" data-view="dashboard">Início</button>
+        <button class="nav-item" data-view="operations">Operações</button>
+        <button class="nav-item" data-view="finances">Finanças</button>
+        <button class="nav-item" data-view="alerts">Alertas</button>
+        <button class="nav-item" data-view="settings">Configuração</button>
+      </aside>
+
+      <section class="app-content">
+        <header class="topbar glass">
+          <div>
+            <h1>Painel Financeiro</h1>
+            <p id="welcome"></p>
+          </div>
+          <p class="topbar-note"></p>
+        </header>
+
+        <section id="view-dashboard" class="view-panel active">
+          <section class="month-bar glass">
+            <button id="prev-month">◀</button>
+            <h2 id="current-month-label"></h2>
+            <button id="next-month">▶</button>
+          </section>
+
+          <section class="kpis" id="kpis"></section>
+
+          <section class="dashboard-grid">
+            <article class="card glass">
+              <h3>Resumo do mês</h3>
+              <div id="summary"></div>
+            </article>
+            <article class="card glass">
+              <h3>Meta mensal</h3>
+              <form id="goal-form" class="inline-form">
+                <input id="goal-value" type="number" min="0" step="0.01" placeholder="Valor da meta" />
+                <button type="submit">Salvar</button>
+              </form>
+              <p id="goal-status"></p>
+            </article>
+            <article class="card glass pie-card">
+              <h3>Distribuição do mês atual</h3>
+              <canvas id="monthly-pie-chart" width="360" height="260"></canvas>
+                            <div class="pie-legend">
+                <span><i class="legend-income"></i>Receitas</span>
+                <span><i class="legend-fixed"></i>Despesas fixas</span>
+                <span><i class="legend-variable"></i>Despesas variáveis</span>
+                <span><i class="legend-installments"></i>Parcelamentos</span>
+              </div>
+            </article>
+          </section>
+
+          <section class="chart-section">
+            <article class="card glass">
+              <h3>Receitas x Despesas</h3>
+              <canvas id="balance-chart" width="600" height="260"></canvas>
+            </article>
+            <article class="card glass">
+              <h3>Evolução (6 meses)</h3>
+              <canvas id="trend-chart" width="600" height="260"></canvas>
+            </article>
+          </section>
+        </section>
+
+        <section id="view-operations" class="view-panel hidden">
+          <section class="card glass">
+            <h3>Filtros</h3>
+            <form id="filter-form" class="inline-form stack">
+              <input id="filter-text" placeholder="Buscar por descrição/tag" />
+              <select id="filter-category">
+                <option value="">Todas categorias</option>
+              </select>
+              <button type="submit">Aplicar</button>
+            </form>
+          </section>
+
+
+          <section class="card glass">
+            <div class="section-header">
+              <h3 id="section-title">Lançamentos</h3>
+              <button id="add-entry-btn">Adicionar</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tipo</th>
+                    <th>Descrição</th>
+                    <th>Valor</th>
+                    <th>Categoria</th>
+                    <th>Data</th>
+                    <th>Parcela</th>
+                    <th>Status</th>
+                    <th>Recorrente</th>
+                    <th>Conta</th>
+                    <th>Tags</th>
+                    <th>Observação</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="entries-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section id="view-finances" class="view-panel hidden">
+          <section class="card glass reports" id="reports-panel">
+            <h3>Relatórios Financeiros</h3>
+            <form id="report-form" class="inline-form">
+              <input id="report-start" type="month" required />
+              <input id="report-end" type="month" required />
+              <button type="submit">Criar relatório</button>
+              <button type="button" id="quick-report-btn" class="ghost">Mês atual</button>
+              <button type="button" id="export-csv-btn" class="ghost">Exportar Excel (CSV)</button>
+              <button type="button" id="export-pdf-btn" class="ghost">Exportar PDF</button>
+            </form>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Mês</th>
+                    <th>Receitas</th>
+                    <th>Despesas</th>
+                    <th>Saldo</th>
+                  </tr>
+                </thead>
+                <tbody id="report-body"></tbody>
+              </table>
+            </div>
+            <pre id="report-output"></pre>
+          </section>
+        </section>
+
+        <section id="view-alerts" class="view-panel hidden">
+          <section class="card glass">
+            <h3>Alertas de vencimento (7 dias)</h3>
+            <ul id="alerts-list"></ul>
+          </section>
+        </section>
+
+        <section id="view-settings" class="view-panel hidden">
+          <section class="card glass">
+            <h3>Configurações da conta</h3>
+            <form id="password-form" class="auth-form compact">
+              <label>
+                Senha atual
+                <input id="current-password" type="password" minlength="4" required autocomplete="current-password" />
+              </label>
+              <label>
+                Nova senha
+                <input id="new-password" type="password" minlength="4" required autocomplete="new-password" />
+              </label>
+              <label>
+                Confirmar nova senha
+                <input id="confirm-password" type="password" minlength="4" required autocomplete="new-password" />
+              </label>
+              <button type="submit">Alterar senha</button>
+            </form>
+            <p id="password-feedback" class="feedback-text"></p>
+
+            <div class="settings-actions">
+              <button id="backup-btn" class="ghost">Backup JSON</button>
+              <button id="restore-btn" class="ghost">Restaurar backup</button>
+              <input id="restore-input" type="file" accept="application/json" hidden />
+              <button id="logout-btn">Sair da conta</button>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="entry-dialog">
+      <form id="entry-form" method="dialog" class="dialog-form">
+        <h3 id="dialog-title"></h3>
+        <input id="entry-id" type="hidden" />
+        <label>Tipo
+          <select id="entry-type" required>
+            <option value="fixed">Despesa Fixa</option>
+            <option value="variable">Despesa Variável</option>
+            <option value="income">Receita</option>
+            <option value="installments">Parcelamento</option>
+          </select>
+        </label>
+        <label>Descrição <input id="entry-description" required /></label>
+        <label>Valor <input id="entry-amount" type="number" min="0" step="0.01" required /></label>
+        <label>Categoria <input id="entry-category" required /></label>
+        <label>Data <input id="entry-date" type="date" required /></label>
+        <label>Conta
+          <select id="entry-account">
+            <option>Carteira</option>
+            <option>Banco</option>
+            <option>Poupança</option>
+          </select>
+        </label>
+        <label>Tags (vírgula) <input id="entry-tags" /></label>
+        <label>Observação <textarea id="entry-note"></textarea></label>
+        <label>Status
+          <select id="entry-status">
+            <option value="pending">Pendente</option>
+            <option value="paid">Pago</option>
+          </select>
+        </label>
+        <label class="checkbox"><input id="entry-recurring" type="checkbox" /> Recorrente</label>
+        <label id="installments-field" class="hidden">Número de parcelas <input id="entry-installments-count" type="number" min="1" step="1" value="1" /></label>
+        <div class="dialog-actions">
+          <button value="cancel" type="button" id="cancel-entry">Cancelar</button>
+          <button value="default" type="submit">Salvar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="js/users.config.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/calculations.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,127 @@
+{
+  "users": [
+    {
+      "id": "user-oliverdeveloper",
+      "username": "oliverdeveloper",
+      "password": "Ls21415117",
+      "name": "Oliver Developer",
+      "role": "admin"
+    }
+  ],
+  "session": "user-oliverdeveloper",
+  "data": {
+    "user-oliverdeveloper": {
+      "months": {
+        "2026-04": {
+          "fixed": [],
+          "variable": [
+            {
+              "id": "35a2555e-ab03-4888-b683-b2cb589b783f",
+              "description": "almoço",
+              "amount": 28,
+              "category": "variaveis",
+              "date": "2026-04-27",
+              "status": "pending",
+              "recurring": true,
+              "account": "Banco",
+              "tags": [
+                "variaveis"
+              ],
+              "note": "Tive que usar o cartão do meu amor pois o meu vr foi bloqueado por aproximação."
+            },
+            {
+              "id": "d8f4c818-1f7b-4093-9c9d-a0ca0816c96f",
+              "description": "Parcela tenis",
+              "amount": 285,
+              "category": "Parcelamento",
+              "date": "2026-04-27",
+              "status": "pending",
+              "recurring": true,
+              "account": "Carteira",
+              "tags": [
+                "Parcelamento"
+              ],
+              "note": "Peguei 2 tenis no cartão da erika"
+            }
+          ],
+          "income": [
+            {
+              "id": "7f2371c7-20ab-41cd-87b8-06cc7961ff91",
+              "description": "Salario",
+              "amount": 650,
+              "category": "Salario",
+              "date": "2026-04-27",
+              "status": "pending",
+              "recurring": true,
+              "account": "Banco",
+              "tags": [
+                "Salario"
+              ],
+              "note": ""
+            }
+          ],
+          "installments": [
+            {
+              "id": "8de985bc-cc85-4be7-ab3c-328ae97e0a2d",
+              "description": "2 x parcela tenis",
+              "amount": 285,
+              "category": "Parcelas",
+              "date": "2026-04-27",
+              "status": "pending",
+              "recurring": true,
+              "account": "Banco",
+              "tags": [
+                "Parcelamento"
+              ],
+              "note": "",
+              "installments": {
+                "total": 285,
+                "count": 1,
+                "installmentValue": 285
+              }
+            }
+          ]
+        },
+        "2026-05": {
+          "fixed": [],
+          "variable": [],
+          "income": [],
+          "installments": []
+        },
+        "2026-06": {
+          "fixed": [],
+          "variable": [],
+          "income": [],
+          "installments": []
+        },
+        "2026-07": {
+          "fixed": [],
+          "variable": [],
+          "income": [],
+          "installments": []
+        },
+        "2026-08": {
+          "fixed": [],
+          "variable": [],
+          "income": [],
+          "installments": []
+        },
+        "2026-09": {
+          "fixed": [],
+          "variable": [],
+          "income": [],
+          "installments": []
+        },
+        "2026-10": {
+          "fixed": [],
+          "variable": [],
+          "income": [],
+          "installments": []
+        }
+      },
+      "settings": {
+        "goal": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "users": [
+    {
+      "name": "OliverDeveloper",
+      "email": "lucasscplaud@gmail.com",
+      "password": "Ls21415117",
+      "role": "admin",
+      "id": "d643bece-734f-4941-aef3-d557ea8d147a"
+    }
+  ],
+  "session": "d643bece-734f-4941-aef3-d557ea8d147a",
+  "data": {
+    "d643bece-734f-4941-aef3-d557ea8d147a": {
+      "months": {
+        "2026-04": {
+          "fixed": [],
+          "variable": [
+            {
+              "id": "e8d88c98-04ed-48b3-a7d3-d752a89462f0",
+              "description": "Parcela do tenis",
+              "amount": 285,
+              "category": "Contas",
+              "date": "2026-04-01",
+              "status": "pending",
+              "recurring": true,
+              "account": "Banco",
+              "tags": [
+                "Pagar"
+              ],
+              "note": "Pagar para erica pelo numero de telefone"
+            }
+          ],
+          "income": [
+            {
+              "id": "49ababb2-f9dd-4126-a196-d2ad872b04d7",
+              "description": "Salario",
+              "amount": 680,
+              "category": "Salario",
+              "date": "2026-04-27",
+              "status": "pending",
+              "recurring": true,
+              "account": "Banco",
+              "tags": [
+                "Salario"
+              ],
+              "note": ""
+            }
+          ],
+          "installments": []
+        },
+        "2026-05": {
+          "fixed": [],
+          "variable": [
+            {
+              "id": "7b9910b3-b8ac-4a5e-abb0-546b8c67f919",
+              "description": "Parcela tenis",
+              "amount": 285,
+              "category": "Dividas",
+              "date": "2026-05-27",
+              "status": "pending",
+              "recurring": true,
+              "account": "Banco",
+              "tags": [],
+              "note": "pagar a erica"
+            }
+          ],
+          "income": [
+            {
+              "id": "e9e599a2-5117-4c7b-b79f-91ec2717b51b",
+              "description": "Salario",
+              "amount": 680,
+              "category": "Salario",
+              "date": "2026-05-27",
+              "status": "pending",
+              "recurring": true,
+              "account": "Banco",
+              "tags": [],
+              "note": ""
+            }
+          ],
+          "installments": []
+        },
+        "2026-06": {
+          "fixed": [],
+          "variable": [],
+          "income": [
+            {
+              "id": "d4322bad-b3ac-4038-a227-8e87725b6913",
+              "description": "Salario",
+              "amount": 680,
+              "category": "Salario",
+              "date": "2026-06-27",
+              "status": "pending",
+              "recurring": true,
+              "account": "Banco",
+              "tags": [],
+              "note": ""
+            }
+          ],
+          "installments": []
+        },
+        "2026-07": {
+          "fixed": [],
+          "variable": [],
+          "income": [],
+          "installments": []
+        },
+        "2026-08": {
+          "fixed": [],
+          "variable": [],
+          "income": [],
+          "installments": []
+        },
+        "2026-09": {
+          "fixed": [],
+          "variable": [],
+          "income": [],
+          "installments": []
+        },
+        "2026-10": {
+          "fixed": [],
+          "variable": [],
+          "income": [],
+          "installments": []
+        },
+        "2026-11": {
+          "fixed": [],
+          "variable": [],
+          "income": [],
+          "installments": []
+        }
+      },
+      "settings": {
+        "goal": 0
+      }
+    }
+  }
+}
